@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Duel — a card duel of four tides</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%233fc7e8' d='M2 15 Q7 8 12 14 Q17 20 22 13 L22 19 Q17 25 12 19 Q7 14 2 20Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<main id="table" aria-label="Tidebound Duel table">
+  <header id="topbar">
+    <div class="brand">TIDEBOUND <span>DUEL</span></div>
+    <div id="tide-slot"></div>
+    <nav class="top-buttons">
+      <button id="btn-help" title="How to play (H)">? Rules</button>
+      <button id="btn-sound" title="Sound on or off (M)">♪ Sound</button>
+      <button id="btn-restart" title="Restart the duel">↻ Restart</button>
+    </nav>
+  </header>
+
+  <section id="foe-row">
+    <div id="foe-keeper"></div>
+    <div id="foe-hand-slot"></div>
+    <div id="intent" role="status"></div>
+  </section>
+
+  <section id="board" aria-label="Battle lanes">
+    <div class="lane-row" id="foe-lanes"></div>
+    <div id="clash-line"><span>⚔ creatures strike down their lane when their keeper ends the turn ⚔</span></div>
+    <div class="lane-row" id="player-lanes"></div>
+  </section>
+
+  <section id="player-row">
+    <div id="player-keeper"></div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="controls">
+      <div id="prompt" role="status">Choose a card.</div>
+      <button id="btn-end" title="End turn (Enter)">End Turn ➤</button>
+      <button id="btn-redraw" title="Redraw your opening hand, once">Redraw hand</button>
+      <div id="log" aria-label="Battle log"></div>
+    </div>
+  </section>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+
+<section id="title-screen" class="overlay">
+  <div class="title-inner">
+    <div class="title-kicker">A CARD DUEL OF FOUR TIDES</div>
+    <h1>TIDEBOUND<br><span>DUEL</span></h1>
+    <p class="title-sub">Hold the Reef, Shoal and Deep against <strong>Mira, the Tidecaller</strong>.
+      Play creatures into lanes, chain suits in cycle order for energy, ride the rotating
+      tide's resonance — and read Mira's intent before she strikes.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button data-difficulty="calm">Calm<small>Mira · 24 life</small></button>
+      <button data-difficulty="storm" class="chosen">Storm<small>Mira · 28 life</small></button>
+      <button data-difficulty="tempest">Tempest<small>Mira · 32 life, sharp</small></button>
+    </div>
+    <div class="title-actions">
+      <button id="btn-start" class="big">⚔ Begin the Duel</button>
+      <button id="btn-title-help" class="big ghost">How to Play</button>
+    </div>
+    <p class="title-keys">Mouse: click a card, then a lane &nbsp;·&nbsp; Keys: 1–8 select, Q/W/E lane, Enter end turn, H rules, M sound</p>
+  </div>
+</section>
+
+<section id="help-screen" class="overlay hidden" aria-label="How to play">
+  <div class="panel">
+    <h2>How to Play</h2>
+    <div class="help-grid">
+      <div>
+        <h3>The duel</h3>
+        <p>You and Mira each hold <strong>three lanes</strong> — Reef, Shoal, Deep. On your turn,
+        spend <strong>energy ⚡</strong> (it grows by 1 each round, to 7) to play creatures into
+        empty lanes and cast spells. When you <strong>End Turn</strong>, every ready creature
+        strikes down its lane: it wounds the creature opposite, excess damage
+        <strong>tramples</strong> into Mira's life, and an open lane hits her directly.
+        Reduce her life to 0 before she does the same to you.</p>
+        <h3>Reading a card</h3>
+        <p>The gem is the energy cost. The sword number is <strong>Power</strong> (damage dealt),
+        the shield is <strong>Guard</strong> (health). <em>Swift</em> strikes the turn it lands;
+        others wait a turn. <em>Bulwark</em> intercepts blows aimed at its keeper.
+        <em>Thorns</em> wounds attackers back, <em>Venom</em> kills anything it touches,
+        <em>Surge</em> fires when played.</p>
+      </div>
+      <div>
+        <h3>Four suits, one cycle</h3>
+        <p class="cycle-big"><span class="suit-ember">▲ Ember</span> scorches
+          <span class="suit-gale">◆ Gale</span> wears down
+          <span class="suit-stone">⬢ Stone</span> dams
+          <span class="suit-tide">≈ Tide</span> quenches Ember.</p>
+        <p>A creature striking the suit it beats deals <strong>+2 damage</strong>; striking the
+        suit that beats it deals <strong>−1</strong>. Place counters opposite Mira's threats.</p>
+        <h3>Tide, resonance, chains</h3>
+        <p>Each round the <strong>tide</strong> turns to the next suit. A creature of the tide's
+        suit enters with <strong>+1/+1</strong>; a matching spell refunds 1 energy.
+        Playing suits in <strong>cycle order</strong> (Ember → Gale → Stone → Tide → Ember)
+        chains for <strong>+1 energy</strong> each step — sequence your hand, don't just spend it.</p>
+        <h3>Read Mira</h3>
+        <p>The banner under Mira's hand shows her <strong>intent</strong>: the suit she is
+        gathering and what she can afford next turn. Answer it with the beating suit,
+        a Bulwark in the open lane, or a freeze — her plan is real, and counterable.</p>
+      </div>
+    </div>
+    <button id="btn-close-help" class="big">Back to the Duel</button>
+  </div>
+</section>
+
+<section id="end-screen" class="overlay hidden" aria-label="Duel result">
+  <div class="panel end-panel">
+    <div id="end-kicker">THE TIDE SETTLES</div>
+    <h2 id="end-title">Victory</h2>
+    <p id="end-flavour"></p>
+    <div id="end-stats"></div>
+    <div class="title-actions">
+      <button id="btn-rematch" class="big">↻ Rematch</button>
+      <button id="btn-to-title" class="big ghost">Title Screen</button>
+    </div>
+    <p class="title-keys">Press R for a rematch</p>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
